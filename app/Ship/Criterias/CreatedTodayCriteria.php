@@ -3,7 +3,7 @@
 namespace App\Ship\Criterias;
 
 use App\Ship\Parents\Criterias\Criteria;
-use Carbon\Carbon;
+use Illuminate\Support\Carbon;
 use Prettus\Repository\Contracts\RepositoryInterface as PrettusRepositoryInterface;
 
 class CreatedTodayCriteria extends Criteria

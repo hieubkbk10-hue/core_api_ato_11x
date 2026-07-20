@@ -9,13 +9,21 @@ class ThisBetweenDatesCriteria extends Criteria
 {
     public function __construct(
         private string $field,
-        private Carbon $start,
-        private Carbon $end,
+        private Carbon|null $start,
+        private Carbon|null $end,
     ) {
     }
 
     public function apply($model, $repository)
     {
-        return $model->whereBetween($this->field, [$this->start->toDateString(), $this->end->toDateString()]);
+        if (!$this->start AND !$this->end) {
+            return $model;
+        } else if (!$this->start) {
+            return $model->where($this->field, '<=', $this->end->toDateTimeString());
+        } else if (!$this->end) {
+            return $model->where($this->field, '>=', $this->start->toDateTimeString());
+        }
+
+        return $model->whereBetween($this->field, [$this->start->toDateTimeString(), $this->end->toDateTimeString()]);
     }
 }
